@@ -1,17 +1,18 @@
 import mongoose from "mongoose";
 
+// User collection ka structure (schema) define kar rahe hain
 let userSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      trim: true,
+      trim: true, // extra spaces automatically remove ho jaayenge
     },
     email: {
       type: String,
-      required: true,
-      unique: true,
+      required: true, // field zaroori hai
+      unique: true, // DB level par duplicate email allow nahi hoga
       trim: true,
-      lowercase: true,
+      lowercase: true, // hamesha lowercase mein save hoga
     },
     password: {
       type: String,
@@ -20,11 +21,11 @@ let userSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true,
+    timestamps: true, // createdAt aur updatedAt automatically add ho jaate hain
   },
 );
 
-let UserModel = mongoose.model("user", userSchema);
+let UserModel = mongoose.model("user", userSchema); // schema se model banaya (DB operations ke liye)
 export default UserModel;
 
 
